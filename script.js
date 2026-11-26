@@ -124,8 +124,17 @@ const stations = [
 ];
 
 const timePressure = {
-  7:0.78,8:0.95,9:0.90,10:0.62,12:0.48,
-  14:0.42,16:0.58,18:0.91,19:1.00,20:0.90,21:0.68
+  7:0.78,
+  8:0.95,
+  9:0.90,
+  10:0.62,
+  12:0.48,
+  14:0.42,
+  16:0.58,
+  18:0.91,
+  19:1.00,
+  20:0.90,
+  21:0.68
 };
 
 const weatherImpact = {
@@ -148,25 +157,48 @@ let modelMetrics = null;
 const stationSelect = document.getElementById("stationSelect");
 const timeSelect = document.getElementById("timeSelect");
 const weatherSelect = document.getElementById("weatherSelect");
-const forecastButton = document.getElementById("generateForecast");
+
+const forecastButton =
+  document.getElementById("forecastBtn") ||
+  document.getElementById("generateForecast");
 
 async function loadModelData() {
   try {
-    const metricsResponse = await fetch("./model/model_metrics.json");
-    if (metricsResponse.ok) {
-      modelMetrics = await metricsResponse.json();
+    const metricsResponse = await fetch(
+      "./model/model_metrics.json?cache=" + Date.now()
+    );
+
+    if (!metricsResponse.ok) {
+      throw new Error(`Metrics request failed: ${metricsResponse.status}`);
     }
+
+    const metricsText = await metricsResponse.text();
+    modelMetrics = JSON.parse(metricsText);
+
+    console.log("MumbaiPulse model metrics loaded:", modelMetrics);
   } catch (error) {
-    console.warn("Model metrics unavailable.");
+    console.warn("Model metrics unavailable:", error);
   }
 
   try {
-    const anomalyResponse = await fetch("./model/anomaly_results.json");
-    if (anomalyResponse.ok) {
-      anomalyData = await anomalyResponse.json();
+    const anomalyResponse = await fetch(
+      "./model/anomaly_results.json?cache=" + Date.now()
+    );
+
+    if (!anomalyResponse.ok) {
+      throw new Error(`Anomaly request failed: ${anomalyResponse.status}`);
     }
+
+    const anomalyText = await anomalyResponse.text();
+    anomalyData = JSON.parse(anomalyText);
+
+    console.log(
+      "MumbaiPulse anomaly data loaded:",
+      anomalyData.length,
+      "records"
+    );
   } catch (error) {
-    console.warn("Anomaly data unavailable.");
+    console.warn("Anomaly data unavailable:", error);
   }
 
   updateModelMetrics();
@@ -174,70 +206,132 @@ async function loadModelData() {
 }
 
 function updateModelMetrics() {
-  const metricElements = {
-    mae: document.getElementById("modelMAE"),
-    r2: document.getElementById("modelR2"),
-    records: document.getElementById("modelRecords")
-  };
+  const maeElement = document.getElementById("modelMAE");
+  const r2Element = document.getElementById("modelR2");
+  const recordsElement = document.getElementById("modelRecords");
 
-  if (!modelMetrics) return;
-
-  if (metricElements.mae) {
-    metricElements.mae.textContent = modelMetrics.mae;
+  if (!modelMetrics) {
+    if (maeElement) maeElement.textContent = "Unavailable";
+    if (r2Element) r2Element.textContent = "Unavailable";
+    if (recordsElement) recordsElement.textContent = "Unavailable";
+    return;
   }
 
-  if (metricElements.r2) {
-    metricElements.r2.textContent = modelMetrics.r2_score;
+  const mae =
+    modelMetrics.mae ??
+    modelMetrics.MAE ??
+    modelMetrics.mean_absolute_error;
+
+  const r2 =
+    modelMetrics.r2_score ??
+    modelMetrics.r2 ??
+    modelMetrics.R2 ??
+    modelMetrics.R2_score;
+
+  const trainingRows =
+    Number(
+      modelMetrics.training_rows ??
+      modelMetrics.train_rows ??
+      0
+    );
+
+  const testingRows =
+    Number(
+      modelMetrics.testing_rows ??
+      modelMetrics.test_rows ??
+      0
+    );
+
+  const totalRecords =
+    modelMetrics.total_records ??
+    modelMetrics.records ??
+    (trainingRows + testingRows);
+
+  if (maeElement) {
+    maeElement.textContent =
+      mae !== undefined && mae !== null
+        ? Number(mae).toFixed(2)
+        : "Unavailable";
   }
 
-  if (metricElements.records) {
-    metricElements.records.textContent =
-      modelMetrics.training_rows + modelMetrics.testing_rows;
+  if (r2Element) {
+    r2Element.textContent =
+      r2 !== undefined && r2 !== null
+        ? Number(r2).toFixed(3)
+        : "Unavailable";
+  }
+
+  if (recordsElement) {
+    recordsElement.textContent = totalRecords;
   }
 }
 
 function updateAnomalyMonitor() {
+  if (!Array.isArray(anomalyData)) {
+    return;
+  }
+
   const anomalyCount = anomalyData.filter(
-    item => item.anomaly === true
+    item =>
+      item.anomaly === true ||
+      item.anomaly === 1 ||
+      item.anomaly === -1
   ).length;
 
   const normalCount = anomalyData.length - anomalyCount;
 
-  const anomalyElements = {
-    count: document.getElementById("anomalyCount"),
-    normal: document.getElementById("normalCount")
-  };
+  const anomalyCountElement =
+    document.getElementById("anomalyCount");
 
-  if (anomalyElements.count) {
-    anomalyElements.count.textContent = anomalyCount;
+  const normalCountElement =
+    document.getElementById("normalCount");
+
+  if (anomalyCountElement) {
+    anomalyCountElement.textContent = anomalyCount;
   }
 
-  if (anomalyElements.normal) {
-    anomalyElements.normal.textContent = normalCount;
+  if (normalCountElement) {
+    normalCountElement.textContent = normalCount;
   }
 
-  const signalsContainer = document.getElementById("recentSignals");
+  const signalsContainer =
+    document.getElementById("recentSignals");
 
   if (!signalsContainer || anomalyData.length === 0) {
     return;
   }
 
   const anomalies = anomalyData
-    .filter(item => item.anomaly)
-    .sort((a, b) => a.anomaly_score - b.anomaly_score)
+    .filter(
+      item =>
+        item.anomaly === true ||
+        item.anomaly === 1 ||
+        item.anomaly === -1
+    )
+    .sort(
+      (a, b) =>
+        Number(a.anomaly_score ?? 0) -
+        Number(b.anomaly_score ?? 0)
+    )
     .slice(0, 5);
 
-  signalsContainer.innerHTML = anomalies.map(item => `
-    <div class="signal-item">
-      <div>
-        <strong>${item.station}</strong>
-        <span>${item.line} Line · ${item.hour}:00</span>
-      </div>
-      <div class="signal-risk">
-        ANOMALY
-      </div>
-    </div>
-  `).join("");
+  signalsContainer.innerHTML = anomalies
+    .map(
+      item => `
+        <div class="signal-item">
+          <div>
+            <strong>${item.station ?? "Unknown Station"}</strong>
+            <span>
+              ${item.line ?? "Unknown Line"} Line · ${item.hour ?? "--"}:00
+            </span>
+          </div>
+          <div class="signal-risk">
+            ANOMALY
+          </div>
+        </div>
+      `
+    )
+    .join("");
 }
 
 function populateStations() {
@@ -256,19 +350,24 @@ function populateStations() {
     grouped[station.line].push(station);
   });
 
-  Object.entries(grouped).forEach(([line, lineStations]) => {
-    const group = document.createElement("optgroup");
-    group.label = `${line} Line`;
+  Object.entries(grouped).forEach(
+    ([line, lineStations]) => {
+      const group = document.createElement("optgroup");
+      group.label = `${line} Line`;
 
-    lineStations.forEach(station => {
-      const option = document.createElement("option");
-      option.value = station.id;
-      option.textContent = station.name;
-      group.appendChild(option);
-    });
+      lineStations.forEach(station => {
+        const option =
+          document.createElement("option");
 
-    stationSelect.appendChild(group);
-  });
+        option.value = station.id;
+        option.textContent = station.name;
+
+        group.appendChild(option);
+      });
+
+      stationSelect.appendChild(group);
+    }
+  );
 }
 
 function getSelectedStation() {
@@ -277,9 +376,14 @@ function getSelectedStation() {
   );
 }
 
-function calculateForecast(station, hour, weather) {
+function calculateForecast(
+  station,
+  hour,
+  weather
+) {
   let score =
-    station.base * (timePressure[hour] || 0.5) +
+    station.base *
+      (timePressure[hour] || 0.5) +
     weatherImpact[weather];
 
   if (hour >= 18 && hour <= 20) {
@@ -294,7 +398,10 @@ function calculateForecast(station, hour, weather) {
   }
 
   score = Math.round(
-    Math.max(18, Math.min(96, score))
+    Math.max(
+      18,
+      Math.min(96, score)
+    )
   );
 
   let risk = "LOW";
@@ -305,19 +412,33 @@ function calculateForecast(station, hour, weather) {
     risk = "MEDIUM";
   }
 
-  return { score, risk };
+  return {
+    score,
+    risk
+  };
 }
 
-function getRecommendation(score, weather, hour, line) {
+function getRecommendation(
+  score,
+  weather,
+  hour,
+  line
+) {
   if (score >= 80) {
     return `Very high congestion expected on the ${line} Line. Consider travelling outside peak hours if possible.`;
   }
 
-  if (score >= 65 && weather === "heavy-rain") {
+  if (
+    score >= 65 &&
+    weather === "heavy-rain"
+  ) {
     return "High crowd and weather pressure detected. Allow extra travel time and expect slower movement.";
   }
 
-  if (score >= 65 && hour >= 18) {
+  if (
+    score >= 65 &&
+    hour >= 18
+  ) {
     return "Evening peak conditions are likely. Consider an earlier departure or alternate route.";
   }
 
@@ -329,6 +450,14 @@ function getRecommendation(score, weather, hour, line) {
 }
 
 function updateForecast() {
+  if (
+    !stationSelect ||
+    !timeSelect ||
+    !weatherSelect
+  ) {
+    return;
+  }
+
   const station = getSelectedStation();
   const hour = Number(timeSelect.value);
   const weather = weatherSelect.value;
@@ -341,39 +470,61 @@ function updateForecast() {
     weather
   );
 
-  const crowdScore = document.getElementById("crowdScore");
-  const riskBadge = document.getElementById("riskBadge");
-  const riskProgress = document.getElementById("riskProgress");
-  const resultStation = document.getElementById("resultStation");
-  const resultTime = document.getElementById("resultTime");
-  const resultLine = document.getElementById("resultLine");
-  const resultWeather = document.getElementById("resultWeather");
-  const recommendation = document.getElementById("recommendation");
+  const crowdScore =
+    document.getElementById("crowdScore");
+
+  const riskBadge =
+    document.getElementById("riskBadge");
+
+  const riskProgress =
+    document.getElementById("riskProgress");
+
+  const resultStation =
+    document.getElementById("resultStation");
+
+  const resultTime =
+    document.getElementById("resultTime");
+
+  const resultLine =
+    document.getElementById("resultLine");
+
+  const resultWeather =
+    document.getElementById("resultWeather");
+
+  const recommendation =
+    document.getElementById("recommendation");
 
   if (crowdScore) {
-    crowdScore.textContent = result.score;
+    crowdScore.textContent =
+      result.score;
   }
 
   if (riskBadge) {
-    riskBadge.textContent = result.risk;
+    riskBadge.textContent =
+      result.risk;
+
     riskBadge.className =
       `risk-badge ${result.risk.toLowerCase()}`;
   }
 
   if (riskProgress) {
-    riskProgress.style.width = `${result.score}%`;
+    riskProgress.style.width =
+      `${result.score}%`;
   }
 
   if (resultStation) {
-    resultStation.textContent = station.name;
+    resultStation.textContent =
+      station.name;
   }
 
   if (resultTime) {
-    resultTime.textContent = `${hour}:00`;
+    resultTime.textContent =
+      `${hour}:00`;
   }
 
   if (resultLine) {
-    resultLine.textContent = `${station.line} Line`;
+    resultLine.textContent =
+      `${station.line} Line`;
   }
 
   if (resultWeather) {
@@ -391,18 +542,25 @@ function updateForecast() {
       );
   }
 
-  updateCurrentSignal(result.score);
+  updateCurrentSignal(
+    result.score
+  );
 }
 
 function updateCurrentSignal(score) {
   const signalValue =
-    document.getElementById("currentSignal");
+    document.getElementById(
+      "currentSignal"
+    );
 
   const signalLabel =
-    document.getElementById("currentSignalLabel");
+    document.getElementById(
+      "currentSignalLabel"
+    );
 
   if (signalValue) {
-    signalValue.textContent = score;
+    signalValue.textContent =
+      score;
   }
 
   if (signalLabel) {
@@ -421,47 +579,91 @@ function updateCurrentSignal(score) {
 
 function createHourlyChart() {
   const canvas =
-    document.getElementById("crowdChart");
+    document.getElementById(
+      "crowdChart"
+    );
 
-  if (!canvas || typeof Chart === "undefined") {
+  if (
+    !canvas ||
+    typeof Chart === "undefined"
+  ) {
     return;
   }
 
-  const ctx = canvas.getContext("2d");
+  const ctx =
+    canvas.getContext("2d");
 
   new Chart(ctx, {
     type: "line",
+
     data: {
       labels: [
-        "6 AM","7 AM","8 AM","9 AM","10 AM",
-        "11 AM","12 PM","1 PM","2 PM","3 PM",
-        "4 PM","5 PM","6 PM","7 PM","8 PM",
-        "9 PM","10 PM"
+        "6 AM",
+        "7 AM",
+        "8 AM",
+        "9 AM",
+        "10 AM",
+        "11 AM",
+        "12 PM",
+        "1 PM",
+        "2 PM",
+        "3 PM",
+        "4 PM",
+        "5 PM",
+        "6 PM",
+        "7 PM",
+        "8 PM",
+        "9 PM",
+        "10 PM"
       ],
-      datasets: [{
-        label: "Crowd intensity",
-        data: [
-          34,62,88,82,57,48,43,40,42,
-          47,55,68,84,92,87,69,48
-        ],
-        borderWidth: 3,
-        pointRadius: 3,
-        pointHoverRadius: 6,
-        tension: 0.35,
-        fill: false
-      }]
+
+      datasets: [
+        {
+          label: "Crowd intensity",
+
+          data: [
+            34,
+            62,
+            88,
+            82,
+            57,
+            48,
+            43,
+            40,
+            42,
+            47,
+            55,
+            68,
+            84,
+            92,
+            87,
+            69,
+            48
+          ],
+
+          borderWidth: 3,
+          pointRadius: 3,
+          pointHoverRadius: 6,
+          tension: 0.35,
+          fill: false
+        }
+      ]
     },
+
     options: {
       responsive: true,
       maintainAspectRatio: false,
+
       interaction: {
         intersect: false,
         mode: "index"
       },
+
       plugins: {
         legend: {
           display: false
         },
+
         tooltip: {
           callbacks: {
             label: context =>
@@ -469,14 +671,18 @@ function createHourlyChart() {
           }
         }
       },
+
       scales: {
         y: {
           min: 0,
           max: 100,
+
           grid: {
-            color: "rgba(255,255,255,0.08)"
+            color:
+              "rgba(255,255,255,0.08)"
           }
         },
+
         x: {
           grid: {
             display: false
@@ -517,22 +723,30 @@ function setupInteractions() {
   }
 
   document
-    .querySelectorAll('a[href^="#"]')
+    .querySelectorAll(
+      'a[href^="#"]'
+    )
     .forEach(link => {
-      link.addEventListener("click", event => {
-        const target = document.querySelector(
-          link.getAttribute("href")
-        );
+      link.addEventListener(
+        "click",
+        event => {
+          const target =
+            document.querySelector(
+              link.getAttribute(
+                "href"
+              )
+            );
 
-        if (target) {
-          event.preventDefault();
+          if (target) {
+            event.preventDefault();
 
-          target.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-          });
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start"
+            });
+          }
         }
-      });
+      );
     });
 }
 
