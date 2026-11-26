@@ -1,0 +1,31 @@
+{
+  "model": "Random Forest Regressor",
+  "target": "crowd_level",
+  "features": [
+    "hour",
+    "temperature",
+    "rainfall",
+    "traffic_level",
+    "station_Airoli",
+    "station_Andheri",
+    "station_Borivali",
+    "station_CSMT",
+    "station_Dadar",
+    "station_Kurla",
+    "station_Panvel",
+    "station_Thane",
+    "station_Vashi",
+    "line_Central",
+    "line_Harbour",
+    "line_Trans-Harbour",
+    "line_Western",
+    "day_type_Weekday",
+    "weather_Clear",
+    "weather_Cloudy",
+    "weather_Rain"
+  ],
+  "mae": 1.79,
+  "r2_score": 0.987,
+  "training_rows": 46,
+  "testing_rows": 12
+}

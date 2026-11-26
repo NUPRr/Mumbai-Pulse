@@ -1,0 +1,582 @@
+[
+  {
+    "station": "Dadar",
+    "line": "Western",
+    "hour": 7,
+    "weather": "Clear",
+    "traffic_level": 72,
+    "crowd_level": 68,
+    "anomaly": false,
+    "anomaly_score": 0.071
+  },
+  {
+    "station": "Dadar",
+    "line": "Western",
+    "hour": 8,
+    "weather": "Clear",
+    "traffic_level": 88,
+    "crowd_level": 86,
+    "anomaly": false,
+    "anomaly_score": 0.1034
+  },
+  {
+    "station": "Dadar",
+    "line": "Western",
+    "hour": 9,
+    "weather": "Cloudy",
+    "traffic_level": 82,
+    "crowd_level": 81,
+    "anomaly": false,
+    "anomaly_score": 0.0897
+  },
+  {
+    "station": "Dadar",
+    "line": "Western",
+    "hour": 12,
+    "weather": "Clear",
+    "traffic_level": 48,
+    "crowd_level": 43,
+    "anomaly": true,
+    "anomaly_score": -0.0408
+  },
+  {
+    "station": "Dadar",
+    "line": "Western",
+    "hour": 14,
+    "weather": "Clear",
+    "traffic_level": 42,
+    "crowd_level": 39,
+    "anomaly": true,
+    "anomaly_score": -0.1086
+  },
+  {
+    "station": "Dadar",
+    "line": "Western",
+    "hour": 18,
+    "weather": "Cloudy",
+    "traffic_level": 86,
+    "crowd_level": 84,
+    "anomaly": false,
+    "anomaly_score": 0.0895
+  },
+  {
+    "station": "Dadar",
+    "line": "Western",
+    "hour": 19,
+    "weather": "Rain",
+    "traffic_level": 94,
+    "crowd_level": 93,
+    "anomaly": false,
+    "anomaly_score": 0.0078
+  },
+  {
+    "station": "Dadar",
+    "line": "Western",
+    "hour": 20,
+    "weather": "Rain",
+    "traffic_level": 88,
+    "crowd_level": 87,
+    "anomaly": true,
+    "anomaly_score": -0.0
+  },
+  {
+    "station": "Andheri",
+    "line": "Western",
+    "hour": 7,
+    "weather": "Clear",
+    "traffic_level": 70,
+    "crowd_level": 64,
+    "anomaly": false,
+    "anomaly_score": 0.0726
+  },
+  {
+    "station": "Andheri",
+    "line": "Western",
+    "hour": 8,
+    "weather": "Clear",
+    "traffic_level": 86,
+    "crowd_level": 82,
+    "anomaly": false,
+    "anomaly_score": 0.1249
+  },
+  {
+    "station": "Andheri",
+    "line": "Western",
+    "hour": 9,
+    "weather": "Cloudy",
+    "traffic_level": 80,
+    "crowd_level": 77,
+    "anomaly": false,
+    "anomaly_score": 0.1174
+  },
+  {
+    "station": "Andheri",
+    "line": "Western",
+    "hour": 12,
+    "weather": "Clear",
+    "traffic_level": 45,
+    "crowd_level": 41,
+    "anomaly": false,
+    "anomaly_score": 0.0
+  },
+  {
+    "station": "Andheri",
+    "line": "Western",
+    "hour": 18,
+    "weather": "Cloudy",
+    "traffic_level": 82,
+    "crowd_level": 80,
+    "anomaly": false,
+    "anomaly_score": 0.1056
+  },
+  {
+    "station": "Andheri",
+    "line": "Western",
+    "hour": 19,
+    "weather": "Rain",
+    "traffic_level": 92,
+    "crowd_level": 91,
+    "anomaly": false,
+    "anomaly_score": 0.0786
+  },
+  {
+    "station": "Andheri",
+    "line": "Western",
+    "hour": 20,
+    "weather": "Rain",
+    "traffic_level": 87,
+    "crowd_level": 85,
+    "anomaly": false,
+    "anomaly_score": 0.0438
+  },
+  {
+    "station": "Borivali",
+    "line": "Western",
+    "hour": 7,
+    "weather": "Clear",
+    "traffic_level": 64,
+    "crowd_level": 59,
+    "anomaly": false,
+    "anomaly_score": 0.0151
+  },
+  {
+    "station": "Borivali",
+    "line": "Western",
+    "hour": 8,
+    "weather": "Clear",
+    "traffic_level": 79,
+    "crowd_level": 75,
+    "anomaly": false,
+    "anomaly_score": 0.1109
+  },
+  {
+    "station": "Borivali",
+    "line": "Western",
+    "hour": 9,
+    "weather": "Cloudy",
+    "traffic_level": 74,
+    "crowd_level": 70,
+    "anomaly": false,
+    "anomaly_score": 0.0971
+  },
+  {
+    "station": "Borivali",
+    "line": "Western",
+    "hour": 18,
+    "weather": "Cloudy",
+    "traffic_level": 78,
+    "crowd_level": 75,
+    "anomaly": false,
+    "anomaly_score": 0.0732
+  },
+  {
+    "station": "Borivali",
+    "line": "Western",
+    "hour": 19,
+    "weather": "Rain",
+    "traffic_level": 88,
+    "crowd_level": 86,
+    "anomaly": false,
+    "anomaly_score": 0.0811
+  },
+  {
+    "station": "Thane",
+    "line": "Central",
+    "hour": 7,
+    "weather": "Clear",
+    "traffic_level": 76,
+    "crowd_level": 72,
+    "anomaly": false,
+    "anomaly_score": 0.049
+  },
+  {
+    "station": "Thane",
+    "line": "Central",
+    "hour": 8,
+    "weather": "Clear",
+    "traffic_level": 91,
+    "crowd_level": 89,
+    "anomaly": false,
+    "anomaly_score": 0.0792
+  },
+  {
+    "station": "Thane",
+    "line": "Central",
+    "hour": 9,
+    "weather": "Cloudy",
+    "traffic_level": 84,
+    "crowd_level": 82,
+    "anomaly": false,
+    "anomaly_score": 0.0973
+  },
+  {
+    "station": "Thane",
+    "line": "Central",
+    "hour": 12,
+    "weather": "Clear",
+    "traffic_level": 50,
+    "crowd_level": 45,
+    "anomaly": false,
+    "anomaly_score": 0.0049
+  },
+  {
+    "station": "Thane",
+    "line": "Central",
+    "hour": 18,
+    "weather": "Cloudy",
+    "traffic_level": 88,
+    "crowd_level": 86,
+    "anomaly": false,
+    "anomaly_score": 0.0759
+  },
+  {
+    "station": "Thane",
+    "line": "Central",
+    "hour": 19,
+    "weather": "Rain",
+    "traffic_level": 96,
+    "crowd_level": 95,
+    "anomaly": false,
+    "anomaly_score": 0.0192
+  },
+  {
+    "station": "Thane",
+    "line": "Central",
+    "hour": 20,
+    "weather": "Rain",
+    "traffic_level": 91,
+    "crowd_level": 90,
+    "anomaly": true,
+    "anomaly_score": -0.0161
+  },
+  {
+    "station": "Kurla",
+    "line": "Central",
+    "hour": 7,
+    "weather": "Clear",
+    "traffic_level": 80,
+    "crowd_level": 77,
+    "anomaly": false,
+    "anomaly_score": 0.01
+  },
+  {
+    "station": "Kurla",
+    "line": "Central",
+    "hour": 8,
+    "weather": "Clear",
+    "traffic_level": 94,
+    "crowd_level": 92,
+    "anomaly": false,
+    "anomaly_score": 0.024
+  },
+  {
+    "station": "Kurla",
+    "line": "Central",
+    "hour": 9,
+    "weather": "Cloudy",
+    "traffic_level": 88,
+    "crowd_level": 86,
+    "anomaly": false,
+    "anomaly_score": 0.0571
+  },
+  {
+    "station": "Kurla",
+    "line": "Central",
+    "hour": 12,
+    "weather": "Clear",
+    "traffic_level": 54,
+    "crowd_level": 49,
+    "anomaly": true,
+    "anomaly_score": -0.0517
+  },
+  {
+    "station": "Kurla",
+    "line": "Central",
+    "hour": 18,
+    "weather": "Cloudy",
+    "traffic_level": 91,
+    "crowd_level": 89,
+    "anomaly": false,
+    "anomaly_score": 0.0222
+  },
+  {
+    "station": "Kurla",
+    "line": "Central",
+    "hour": 19,
+    "weather": "Rain",
+    "traffic_level": 97,
+    "crowd_level": 96,
+    "anomaly": true,
+    "anomaly_score": -0.012
+  },
+  {
+    "station": "Kurla",
+    "line": "Central",
+    "hour": 20,
+    "weather": "Rain",
+    "traffic_level": 93,
+    "crowd_level": 92,
+    "anomaly": true,
+    "anomaly_score": -0.0475
+  },
+  {
+    "station": "CSMT",
+    "line": "Central",
+    "hour": 7,
+    "weather": "Clear",
+    "traffic_level": 71,
+    "crowd_level": 67,
+    "anomaly": false,
+    "anomaly_score": 0.0764
+  },
+  {
+    "station": "CSMT",
+    "line": "Central",
+    "hour": 8,
+    "weather": "Clear",
+    "traffic_level": 85,
+    "crowd_level": 82,
+    "anomaly": false,
+    "anomaly_score": 0.1273
+  },
+  {
+    "station": "CSMT",
+    "line": "Central",
+    "hour": 9,
+    "weather": "Cloudy",
+    "traffic_level": 80,
+    "crowd_level": 77,
+    "anomaly": false,
+    "anomaly_score": 0.1174
+  },
+  {
+    "station": "CSMT",
+    "line": "Central",
+    "hour": 12,
+    "weather": "Clear",
+    "traffic_level": 47,
+    "crowd_level": 43,
+    "anomaly": false,
+    "anomaly_score": 0.0406
+  },
+  {
+    "station": "CSMT",
+    "line": "Central",
+    "hour": 18,
+    "weather": "Cloudy",
+    "traffic_level": 84,
+    "crowd_level": 81,
+    "anomaly": false,
+    "anomaly_score": 0.1016
+  },
+  {
+    "station": "CSMT",
+    "line": "Central",
+    "hour": 19,
+    "weather": "Rain",
+    "traffic_level": 91,
+    "crowd_level": 89,
+    "anomaly": false,
+    "anomaly_score": 0.0926
+  },
+  {
+    "station": "CSMT",
+    "line": "Central",
+    "hour": 20,
+    "weather": "Rain",
+    "traffic_level": 86,
+    "crowd_level": 84,
+    "anomaly": false,
+    "anomaly_score": 0.048
+  },
+  {
+    "station": "Vashi",
+    "line": "Harbour",
+    "hour": 7,
+    "weather": "Clear",
+    "traffic_level": 70,
+    "crowd_level": 66,
+    "anomaly": false,
+    "anomaly_score": 0.0819
+  },
+  {
+    "station": "Vashi",
+    "line": "Harbour",
+    "hour": 8,
+    "weather": "Clear",
+    "traffic_level": 84,
+    "crowd_level": 81,
+    "anomaly": false,
+    "anomaly_score": 0.1243
+  },
+  {
+    "station": "Vashi",
+    "line": "Harbour",
+    "hour": 9,
+    "weather": "Cloudy",
+    "traffic_level": 78,
+    "crowd_level": 75,
+    "anomaly": false,
+    "anomaly_score": 0.1087
+  },
+  {
+    "station": "Vashi",
+    "line": "Harbour",
+    "hour": 12,
+    "weather": "Clear",
+    "traffic_level": 46,
+    "crowd_level": 42,
+    "anomaly": false,
+    "anomaly_score": 0.0298
+  },
+  {
+    "station": "Vashi",
+    "line": "Harbour",
+    "hour": 18,
+    "weather": "Cloudy",
+    "traffic_level": 82,
+    "crowd_level": 79,
+    "anomaly": false,
+    "anomaly_score": 0.1062
+  },
+  {
+    "station": "Vashi",
+    "line": "Harbour",
+    "hour": 19,
+    "weather": "Rain",
+    "traffic_level": 90,
+    "crowd_level": 88,
+    "anomaly": false,
+    "anomaly_score": 0.0829
+  },
+  {
+    "station": "Vashi",
+    "line": "Harbour",
+    "hour": 20,
+    "weather": "Rain",
+    "traffic_level": 85,
+    "crowd_level": 83,
+    "anomaly": false,
+    "anomaly_score": 0.0326
+  },
+  {
+    "station": "Panvel",
+    "line": "Harbour",
+    "hour": 7,
+    "weather": "Clear",
+    "traffic_level": 62,
+    "crowd_level": 57,
+    "anomaly": false,
+    "anomaly_score": 0.0219
+  },
+  {
+    "station": "Panvel",
+    "line": "Harbour",
+    "hour": 8,
+    "weather": "Clear",
+    "traffic_level": 76,
+    "crowd_level": 72,
+    "anomaly": false,
+    "anomaly_score": 0.0952
+  },
+  {
+    "station": "Panvel",
+    "line": "Harbour",
+    "hour": 9,
+    "weather": "Cloudy",
+    "traffic_level": 71,
+    "crowd_level": 67,
+    "anomaly": false,
+    "anomaly_score": 0.0806
+  },
+  {
+    "station": "Panvel",
+    "line": "Harbour",
+    "hour": 18,
+    "weather": "Cloudy",
+    "traffic_level": 76,
+    "crowd_level": 73,
+    "anomaly": false,
+    "anomaly_score": 0.0684
+  },
+  {
+    "station": "Panvel",
+    "line": "Harbour",
+    "hour": 19,
+    "weather": "Rain",
+    "traffic_level": 86,
+    "crowd_level": 83,
+    "anomaly": false,
+    "anomaly_score": 0.0753
+  },
+  {
+    "station": "Airoli",
+    "line": "Trans-Harbour",
+    "hour": 7,
+    "weather": "Clear",
+    "traffic_level": 61,
+    "crowd_level": 57,
+    "anomaly": false,
+    "anomaly_score": 0.0055
+  },
+  {
+    "station": "Airoli",
+    "line": "Trans-Harbour",
+    "hour": 8,
+    "weather": "Clear",
+    "traffic_level": 74,
+    "crowd_level": 70,
+    "anomaly": false,
+    "anomaly_score": 0.0838
+  },
+  {
+    "station": "Airoli",
+    "line": "Trans-Harbour",
+    "hour": 9,
+    "weather": "Cloudy",
+    "traffic_level": 68,
+    "crowd_level": 65,
+    "anomaly": false,
+    "anomaly_score": 0.0482
+  },
+  {
+    "station": "Airoli",
+    "line": "Trans-Harbour",
+    "hour": 18,
+    "weather": "Cloudy",
+    "traffic_level": 73,
+    "crowd_level": 70,
+    "anomaly": false,
+    "anomaly_score": 0.032
+  },
+  {
+    "station": "Airoli",
+    "line": "Trans-Harbour",
+    "hour": 19,
+    "weather": "Rain",
+    "traffic_level": 82,
+    "crowd_level": 79,
+    "anomaly": false,
+    "anomaly_score": 0.0204
+  }
+]

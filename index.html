@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>MumbaiPulse — Transit Risk & Congestion Intelligence</title>
+
+  <meta name="description" content="MumbaiPulse is an interactive Mumbai transit congestion, crowd forecasting and anomaly intelligence dashboard.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="#" class="brand">
+      <span class="brand-mark">MP</span>
+      <span>MumbaiPulse</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#forecast">Forecast</a>
+      <a href="#risk">Risk</a>
+      <a href="#methodology">Methodology</a>
+    </div>
+    </nav>
+
+
+  <!-- HERO -->
+  <header class="hero">
+
+    <div class="hero-image"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+      <div class="eyebrow">
+        MUMBAI MOBILITY INTELLIGENCE
+      </div>
+
+      <h1>
+        Understand the city<br>
+        <span>before you move.</span>
+      </h1>
+
+      <p>
+        Forecast transit crowding, road congestion and unusual mobility
+        patterns across Mumbai using time, weather and route-level signals.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#forecast" class="primary-btn">Explore Forecast</a>
+        <a href="#risk" class="secondary-btn">View Risk Signals</a>
+      </div>
+
+      <div class="hero-note">
+        <span class="live-dot"></span>
+        Interactive analytical prototype
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- OVERVIEW -->
+  <section id="overview" class="section">
+
+    <div class="section-head">
+      <div>
+        <span class="section-label">01 / OVERVIEW</span>
+        <h2>Mobility at a glance</h2>
+      </div>
+
+      <p>
+        A compact view of the factors shaping Mumbai's transit conditions.
+      </p>
+    </div>
+
+    <div class="metrics">
+
+      <div class="metric-card">
+        <span>Transit Risk</span>
+        <strong id="transitRisk">68</strong>
+        <small id="transitRiskLabel">Elevated</small>
+      </div>
+
+      <div class="metric-card">
+        <span>Traffic Risk</span>
+        <strong id="trafficRisk">61</strong>
+        <small id="trafficRiskLabel">Elevated</small>
+      </div>
+
+      <div class="metric-card">
+        <span>Weather Impact</span>
+        <strong id="weatherRisk">24</strong>
+        <small>Low impact</small>
+      </div>
+
+      <div class="metric-card alert-card">
+        <span>Anomaly Risk</span>
+        <strong id="anomalyRisk">37</strong>
+        <small id="anomalyLabel">Monitoring</small>
+      </div>
+
+    </div>
+
+    <div class="overview-grid">
+
+      <div class="chart-card large">
+        <div class="card-top">
+          <div>
+            <span class="mini-label">HOURLY PATTERN</span>
+            <h3>Expected crowd intensity</h3>
+          </div>
+
+          <span class="status-pill">Today</span>
+        </div>
+
+        <div class="chart-wrap">
+          <canvas id="crowdChart"></canvas>
+        </div>
+      </div>
+
+      <div class="insight-card">
+        <span class="mini-label">CURRENT SIGNAL</span>
+
+        <div class="signal-icon">↗</div>
+
+        <h3>Peak-hour pressure</h3>
+
+        <p id="currentInsight">
+          Crowd pressure is expected to rise during the evening commute.
+        </p>
+
+        <div class="signal-row">
+          <span>Peak window</span>
+          <strong>18:00–20:00</strong>
+        </div>
+
+        <div class="signal-row">
+          <span>Recommended</span>
+          <strong>Before 17:00</strong>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FORECAST -->
+  <section id="forecast" class="section dark-section">
+
+    <div class="section-head light">
+
+      <div>
+        <span class="section-label">02 / FORECAST</span>
+        <h2>Station-level prediction</h2>
+      </div>
+
+      <p>
+        Select a station and time to generate a mobility forecast.
+      </p>
+
+    </div>
+
+    <div class="forecast-layout">
+
+      <div class="control-panel">
+
+        <label>
+          Station
+          <select id="stationSelect">
+            <option value="Dadar">Dadar</option>
+            <option value="Andheri">Andheri</option>
+            <option value="Bandra">Bandra</option>
+            <option value="Thane">Thane</option>
+            <option value="CSMT">CSMT</option>
+            <option value="Kurla">Kurla</option>
+            <option value="Borivali">Borivali</option>
+            <option value="Churchgate">Churchgate</option>
+          </select>
+        </label>
+
+        <label>
+          Travel time
+          <select id="timeSelect">
+            <option value="7">07:00</option>
+            <option value="8">08:00</option>
+            <option value="9">09:00</option>
+            <option value="10">10:00</option>
+            <option value="12">12:00</option>
+            <option value="14">14:00</option>
+            <option value="16">16:00</option>
+            <option value="18">18:00</option>
+            <option value="19" selected>19:00</option>
+            <option value="20">20:00</option>
+            <option value="21">21:00</option>
+          </select>
+        </label>
+
+        <label>
+          Weather
+          <select id="weatherSelect">
+            <option value="clear">Clear</option>
+            <option value="cloudy">Cloudy</option>
+            <option value="rain">Rain</option>
+            <option value="heavy-rain">Heavy Rain</option>
+          </select>
+        </label>
+
+        <button id="forecastBtn" class="primary-btn full">
+          Generate Forecast
+        </button>
+
+      </div>
+
+      <div class="forecast-result">
+
+        <div class="result-top">
+          <div>
+            <span class="mini-label">PREDICTED CROWD SCORE</span>
+            <div class="score">
+              <span id="crowdScore">82</span>
+              <small>/ 100</small>
+            </div>
+          </div>
+
+          <div id="riskBadge" class="risk-badge high">
+            HIGH RISK
+          </div>
+        </div>
+
+        <div class="progress">
+          <div id="riskProgress"></div>
+        </div>
+
+        <div class="prediction-grid">
+
+          <div>
+            <span>Station</span>
+            <strong id="resultStation">Dadar</strong>
+          </div>
+
+          <div>
+            <span>Time</span>
+            <strong id="resultTime">19:00</strong>
+          </div>
+
+          <div>
+            <span>Line</span>
+            <strong id="resultLine">Western</strong>
+          </div>
+
+          <div>
+            <span>Weather</span>
+            <strong id="resultWeather">Clear</strong>
+          </div>
+
+        </div>
+
+        <div class="recommendation">
+          <span class="mini-label">SMART RECOMMENDATION</span>
+
+          <h3 id="recommendationTitle">
+            Travel before 17:00
+          </h3>
+
+          <p id="recommendationText">
+            The selected time falls inside a high-pressure commuting window.
+            Consider travelling earlier to reduce expected crowd exposure.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- MAP -->
+  <section class="section">
+
+    <div class="section-head">
+
+      <div>
+        <span class="section-label">03 / NETWORK</span>
+        <h2>Mumbai rail network</h2>
+      </div>
+
+      <p>
+        Major stations used for the forecasting interface.
+      </p>
+
+    </div>
+
+    <div class="map-card">
+
+      <img src="assets/mumbai-rail-map.png" alt="Mumbai suburban railway map">
+
+      <div class="map-info">
+        <span class="mini-label">NETWORK VIEW</span>
+        <h3>Three major suburban corridors</h3>
+
+        <div class="line-list">
+          <div>
+            <span class="line-dot western"></span>
+            Western Line
+          </div>
+
+          <div>
+            <span class="line-dot central"></span>
+            Central Line
+          </div>
+
+          <div>
+            <span class="line-dot harbour"></span>
+            Harbour Line
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="section security-section" id="security">
+  <div class="section-heading">
+    <div>
+      <span class="section-label">04 / SECURITY MONITORING</span>
+      <h2>Detecting unusual mobility patterns.</h2>
+      <p class="lead">
+        MumbaiPulse uses anomaly detection to monitor transit data for patterns
+        that differ significantly from normal mobility behaviour.
+      </p>
+    </div>
+  </div>
+
+  <div class="security-grid">
+    <div class="security-card">
+      <span>DETECTION MODEL</span>
+      <strong>Isolation Forest</strong>
+      <p>Unsupervised anomaly detection for unusual transit patterns.</p>
+    </div>
+
+    <div class="security-card">
+      <span>ANOMALOUS RECORDS</span>
+      <strong>7</strong>
+      <p>Unusual patterns detected in the modeled dataset.</p>
+    </div>
+
+    <div class="security-card">
+      <span>NORMAL RECORDS</span>
+      <strong>51</strong>
+      <p>Records classified within the expected pattern range.</p>
+    </div>
+
+    <div class="security-card">
+      <span>MONITORING STATUS</span>
+      <strong>ACTIVE</strong>
+      <p>Mobility signals are continuously evaluated by the detection layer.</p>
+    </div>
+  </div>
+</section>
+
+  <!-- RISK -->
+  <section id="risk" class="section dark-section">
+
+    <div class="section-head light">
+
+    <div>
+  <span class="section-label">05 / RISK INTELLIGENCE</span>
+
+  <div class="model-stats">
+    <div class="metric-card">
+      <span>MODEL MAE</span>
+      <strong id="modelMAE">—</strong>
+      <small>Prediction error</small>
+    </div>
+
+    <div class="metric-card">
+      <span>R² SCORE</span>
+      <strong id="modelR2">—</strong>
+      <small>Model performance</small>
+    </div>
+
+    <div class="metric-card">
+      <span>DATA RECORDS</span>
+      <strong id="modelRecords">—</strong>
+      <small>Training dataset</small>
+    </div>
+
+    <div class="metric-card">
+      <span>ANOMALIES</span>
+      <strong id="anomalyCount">—</strong>
+      <small>Detected unusual patterns</small>
+    </div>
+  </div>
+
+  <div id="recentSignals"></div>
+
+  <div class="normal-signal">
+    <span>Normal records</span>
+    <strong id="normalCount">—</strong>
+  </div>
+
+  <p>
+    Anomaly detection adds a monitoring layer to the mobility forecast.
+  </p>
+</div>
+
+    <div class="risk-grid">
+
+      <div class="risk-panel">
+
+        <div class="risk-header">
+          <span class="mini-label">ANOMALY MONITOR</span>
+          <span class="monitor-status">
+            ● Monitoring
+          </span>
+        </div>
+
+        <div class="anomaly-score">
+          <span id="anomalyScore">37</span>
+          <small>/100</small>
+        </div>
+
+        <p>
+          Current patterns remain within the expected operating range.
+        </p>
+
+        <div class="risk-meter">
+          <div id="anomalyMeter"></div>
+        </div>
+
+      </div>
+
+      <div class="events-panel">
+
+        <span class="mini-label">RECENT SIGNALS</span>
+
+        <div class="event">
+          <span class="event-time">12:42</span>
+          <div>
+            <strong>Station pattern deviation</strong>
+            <p>Dadar crowd level above historical baseline.</p>
+          </div>
+          <span class="event-tag medium">Medium</span>
+        </div>
+
+        <div class="event">
+          <span class="event-time">11:18</span>
+          <div>
+            <strong>Traffic anomaly</strong>
+            <p>Observed congestion differs from expected pattern.</p>
+          </div>
+          <span class="event-tag low">Low</span>
+        </div>
+
+        <div class="event">
+          <span class="event-time">09:46</span>
+          <div>
+            <strong>Weather signal</strong>
+            <p>Rain factor increased mobility risk slightly.</p>
+          </div>
+          <span class="event-tag low">Low</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- WEATHER -->
+  <section class="section">
+
+    <div class="section-head">
+
+      <div>
+        <span class="section-label">06 / WEATHER IMPACT</span>
+        <h2>When weather changes the commute</h2>
+      </div>
+
+      <p>
+        Rain and peak-hour pressure can combine to increase mobility risk.
+      </p>
+
+    </div>
+
+    <div class="weather-grid">
+
+      <div class="weather-card">
+        <span>Clear</span>
+        <strong>Normal</strong>
+        <p>Baseline mobility conditions.</p>
+      </div>
+
+      <div class="weather-card">
+        <span>Cloudy</span>
+        <strong>Low</strong>
+        <p>Small expected impact.</p>
+      </div>
+
+      <div class="weather-card rain">
+        <span>Rain</span>
+        <strong>Moderate</strong>
+        <p>Higher congestion and crowd pressure.</p>
+      </div>
+
+      <div class="weather-card heavy">
+        <span>Heavy Rain</span>
+        <strong>High</strong>
+        <p>Higher disruption risk during peak hours.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- METHODOLOGY -->
+  <section id="methodology" class="section methodology">
+
+    <div class="section-head">
+
+      <div>
+        <span class="section-label">07 / METHODOLOGY</span>
+        <h2>How MumbaiPulse works</h2>
+      </div>
+
+    </div>
+
+    <div class="method-grid">
+
+      <div class="method-card">
+        <span>01</span>
+        <h3>Collect</h3>
+        <p>
+          Combine time, station, route, weather and calendar-level mobility signals.
+        </p>
+      </div>
+
+      <div class="method-card">
+        <span>02</span>
+        <h3>Model</h3>
+        <p>
+          Estimate crowd and congestion patterns from historical and modeled features.
+        </p>
+      </div>
+
+      <div class="method-card">
+        <span>03</span>
+        <h3>Detect</h3>
+        <p>
+          Compare current patterns against expected behavior to identify anomalies.
+        </p>
+      </div>
+
+      <div class="method-card">
+        <span>04</span>
+        <h3>Recommend</h3>
+        <p>
+          Convert forecasts into understandable travel windows and risk signals.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="data-note">
+      <strong>Data transparency:</strong>
+      Public per-train crowd datasets for Mumbai are limited. Crowd values shown
+      in this prototype are modeled/simulated estimates and are not presented
+      as official passenger counts.
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <div>
+      <div class="brand footer-brand">
+        <span class="brand-mark">MP</span>
+        <span>MumbaiPulse</span>
+      </div>
+
+      <p>
+        Transit risk & congestion intelligence for Mumbai.
+      </p>
+    </div>
+
+    <div class="footer-right">
+      <a href="https://github.com/NUPRr/MumbaiPulse" target="_blank">
+        GitHub ↗
+      </a>
+
+      <span>© 2026 MumbaiPulse</span>
+    </div>
+
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
